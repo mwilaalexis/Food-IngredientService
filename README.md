@@ -74,17 +74,6 @@ It serves as a core backend component for any **nutrition or fitness application
 
 ---
 
-### 🔗 Food–Ingredient (CRUD)
-
-* Add ingredient to a food
-* Update ingredient quantity
-* Remove ingredient from food
-* Retrieve all ingredients for a food
-
-Supports a **many-to-many relationship with quantity** (e.g., grams).
-
----
-
 ## 📦 Installation
 
 ```bash
@@ -142,17 +131,6 @@ https://localhost:{port}/swagger
 | POST   | /api/ingredients      | Create ingredient    |
 | PUT    | /api/ingredients/{id} | Update ingredient    |
 | DELETE | /api/ingredients/{id} | Delete ingredient    |
-
----
-
-### 🔗 Food Ingredients
-
-| Method | Endpoint                            | Description                 |
-| ------ | ----------------------------------- | --------------------------- |
-| GET    | /api/foods/{id}/ingredients         | Get ingredients for a food  |
-| POST   | /api/foods/{id}/ingredients         | Add ingredient to food      |
-| PUT    | /api/foods/{id}/ingredients/{ingId} | Update ingredient quantity  |
-| DELETE | /api/foods/{id}/ingredients/{ingId} | Remove ingredient from food |
 
 ---
 
