@@ -1,10 +1,9 @@
-﻿using Food_IngredientService.Dtos;
-using Food_IngredientService.Services.Interfaces;
+﻿using Food.core.Dtos;
+using Food.core.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Food_IngredientService.Controllers
 {
-    using Microsoft.AspNetCore.Mvc;
-
     [ApiController]
     [Route("api/foods")]
     public class FoodController : ControllerBase
@@ -16,54 +15,75 @@ namespace Food_IngredientService.Controllers
             _foodService = foodService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> GetFoods([FromQuery] string dietStyle, [FromQuery] string avoidTags,int page,int pageSize)
-        {
-            var avoidList = avoidTags?.Split(',') ?? Array.Empty<string>();
 
-            var foods = await _foodService.GetAllFoodWithDetailsAsync(dietStyle, avoidList, page,pageSize);
+        [HttpGet]
+        public async Task<IActionResult> GetFoods([FromQuery] string? dietStyle, [FromQuery] string? avoidTags, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
+        {
+            var avoidList = string.IsNullOrWhiteSpace(avoidTags)
+                ? Array.Empty<string>()
+                : avoidTags.Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+            var foods = await _foodService.GetAllFoodWithDetailsAsync(dietStyle ?? string.Empty, avoidList, page, pageSize);
 
             return Ok(foods);
         }
 
-        [HttpGet("{id}")]
+
+        [HttpGet("{id:guid}")]
         public async Task<IActionResult> GetFood(Guid id)
         {
             var food = await _foodService.GetFoodById(id);
+
             return Ok(food);
         }
+
 
         [HttpPost]
-        public async Task<IActionResult> CreateFood([FromBody] CreateFoodDto dto)
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> CreateFood([FromForm] CreateFoodDto dto)
         {
-            var food = await _foodService.CreateFood(dto);
-            return CreatedAtAction(nameof(GetFood), new { id = food.Id }, food);
+            var createdFood = await _foodService.CreateFood(dto);
+
+            return CreatedAtAction(
+                nameof(GetFood),
+                new { id = createdFood.Id },
+                createdFood);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateFood(Guid id, [FromBody] CreateFoodDto dto)
+
+        [HttpPut("{id:guid}")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UpdateFood(Guid id, [FromForm] CreateFoodDto dto)
         {
-            var food = await _foodService.UpdateFood(id, dto);
-            return Ok(food);
+            var updatedFood = await _foodService.UpdateFood(id, dto);
+
+            return Ok(updatedFood);
         }
 
-        [HttpDelete("{id}")]
+
+        [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteFood(Guid id)
         {
             await _foodService.DeleteFood(id);
+
             return NoContent();
         }
 
-        [HttpGet("compatible")]
-        public async Task<IActionResult> GetCompatibleFoods([FromQuery] string dietStyle,[FromQuery] string avoidTags)
-        {
-            var avoidList = avoidTags?.Split(',') ?? Array.Empty<string>();
 
-            var foods = await _foodService.GetCompatibleFood(avoidList,dietStyle);
+        [HttpGet("compatible")]
+        public async Task<IActionResult> GetCompatibleFoods(
+            [FromQuery] string? dietStyle,
+            [FromQuery] string? avoidTags)
+        {
+            var avoidList = string.IsNullOrWhiteSpace(avoidTags)
+                ? Array.Empty<string>()
+                : avoidTags.Split(',', StringSplitOptions.RemoveEmptyEntries);
+
+            var foods = await _foodService.GetCompatibleFood(
+                avoidList,
+                dietStyle ?? string.Empty);
 
             return Ok(foods);
         }
-
     }
 }
-

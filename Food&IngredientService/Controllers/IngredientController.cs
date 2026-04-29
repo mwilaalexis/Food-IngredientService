@@ -1,5 +1,6 @@
-﻿using Food_IngredientService.Dtos;
-using Food_IngredientService.Services.Interfaces;
+﻿
+using Food.core.Dtos;
+using Food.core.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Food_IngredientService.Controllers
@@ -31,14 +32,14 @@ namespace Food_IngredientService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateIngredient([FromBody] IngredientDto dto)
+        public async Task<IActionResult> CreateIngredient([FromBody] CreateIngredientDto dto)
         {
             var ingredient = await _ingredientService.CreateIngredient(dto);
             return Ok(ingredient);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateIngredient(Guid id, [FromBody] IngredientDto dto)
+        public async Task<IActionResult> UpdateIngredient(Guid id, [FromBody]CreateIngredientDto dto)
         {
             var ingredient = await _ingredientService.UpdateIngredient(id, dto);
             return Ok(ingredient);

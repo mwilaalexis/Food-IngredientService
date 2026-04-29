@@ -1,9 +1,9 @@
-﻿using Food_IngredientService.Data;
+﻿using Food.core.Services.Implementation;
+using Food.core.Services.Interfaces;
+using Food.DataAccess.Data;
+using Food.DataAccess.Repositories.Interfaces;
 using Food_IngredientService.Mapping;
 using Food_IngredientService.Repositories.Implementations;
-using Food_IngredientService.Repositories.Interfaces;
-using Food_IngredientService.Services.Implementation;
-using Food_IngredientService.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Food_IngredientService.Extensions
@@ -20,7 +20,7 @@ namespace Food_IngredientService.Extensions
 
         public static IServiceCollection AddMapping(this IServiceCollection services)
         {
-            services.AddAutoMapper(cfr=>cfr.AddProfile<FoodMappingProfile>());
+            services.AddAutoMapper(cfr => cfr.AddProfile<FoodMappingProfile>());
 
             return services;
         }

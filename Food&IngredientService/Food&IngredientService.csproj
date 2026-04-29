@@ -8,6 +8,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\images\foods\avocado_toast.png" />
+    <Content Remove="wwwroot\images\foods\beef_bolognese.png" />
+    <Content Remove="wwwroot\images\foods\beef_tacos.png" />
+    <Content Remove="wwwroot\images\foods\chicken_caesar.png" />
+    <Content Remove="wwwroot\images\foods\grilled_chicken_salad.png" />
+    <Content Remove="wwwroot\images\foods\grilled_salmon.png" />
+    <Content Remove="wwwroot\images\foods\pesto_pasta.png" />
+    <Content Remove="wwwroot\images\foods\protein_pancakes.png" />
+    <Content Remove="wwwroot\images\foods\quinoa_salad.png" />
+    <Content Remove="wwwroot\images\foods\salmon_quinoa.png" />
+    <Content Remove="wwwroot\images\foods\shrimp_pasta.png" />
+    <Content Remove="wwwroot\images\foods\tomato_basil_pasta.png" />
+    <Content Remove="wwwroot\images\foods\yogurt_bowl.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="AutoMapper" Version="16.1.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.25" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.25">
@@ -20,6 +36,38 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\images\foods\avocado_toast.png" />
+    <None Include="wwwroot\images\foods\beef_bolognese.png" />
+    <None Include="wwwroot\images\foods\beef_tacos.png" />
+    <None Include="wwwroot\images\foods\chicken_caesar.png" />
+    <None Include="wwwroot\images\foods\grilled_chicken_salad.png" />
+    <None Include="wwwroot\images\foods\grilled_salmon.png" />
+    <None Include="wwwroot\images\foods\pesto_pasta.png" />
+    <None Include="wwwroot\images\foods\protein_pancakes.png" />
+    <None Include="wwwroot\images\foods\quinoa_salad.png" />
+    <None Include="wwwroot\images\foods\salmon_quinoa.png" />
+    <None Include="wwwroot\images\foods\shrimp_pasta.png" />
+    <None Include="wwwroot\images\foods\tomato_basil_pasta.png" />
+    <None Include="wwwroot\images\foods\yogurt_bowl.png" />
+    <None Include="wwwroot\images\ingredients\avocado.png" />
+    <None Include="wwwroot\images\ingredients\black_pepper.png" />
+    <None Include="wwwroot\images\ingredients\greek_yogurt.png" />
+    <None Include="wwwroot\images\ingredients\honey.png" />
+    <None Include="wwwroot\images\ingredients\milk.png" />
+    <None Include="wwwroot\images\ingredients\oats.png" />
+    <None Include="wwwroot\images\ingredients\olive_oil.png" />
+    <None Include="wwwroot\images\ingredients\pasta.png" />
+    <None Include="wwwroot\images\ingredients\rice.png" />
+    <None Include="wwwroot\images\ingredients\salmon.png" />
+    <None Include="wwwroot\images\ingredients\salt.png" />
+    <None Include="wwwroot\images\ingredients\strawberries.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Food.core\Food.core.csproj" />
   </ItemGroup>
 
 </Project>
