@@ -1,4 +1,5 @@
 ﻿using Food.DataAccess.Entities;
+using Microsoft.EntityFrameworkCore.Storage;
 namespace Food.DataAccess.Repositories.Interfaces;
 
 public interface IFoodRepository
@@ -11,5 +12,6 @@ public interface IFoodRepository
     Task<Entities.Food> GetByIdAsync(Guid id);
     Task<IEnumerable<Entities.Food>> GetCompatibleFood(string[] avoidList, string dietStyle);
     Task SaveChangesAsync();
+    IDbContextTransaction StartTransaction();
     Task UpdateAsync(Entities.Food food);
 }

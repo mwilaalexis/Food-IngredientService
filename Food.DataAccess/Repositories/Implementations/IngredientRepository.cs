@@ -24,10 +24,7 @@ namespace Food_IngredientService.Repositories.Implementations
             return await _context.Ingredients.FindAsync(id);
         }
 
-        public async Task AddAsync(Ingredient ingredient)
-        {
-            await _context.Ingredients.AddAsync(ingredient);
-        }
+      
 
         public async Task UpdateAsync(Ingredient ingredient)
         {
@@ -42,6 +39,32 @@ namespace Food_IngredientService.Repositories.Implementations
         public async Task SaveChangesAsync()
         {
             await _context.SaveChangesAsync();
+        }
+
+        public async Task AddAsync(Ingredient ingredient)
+        {
+            var existingIngredient = await _context.Ingredients.FirstOrDefaultAsync(X=>X.Name == (ingredient.Name));
+
+            if(existingIngredient == null)
+            {
+                await _context.Ingredients.AddAsync(ingredient);
+                await _context.SaveChangesAsync();
+
+            }
+
+        }
+
+        public async Task AddFoodIngredientAsync(FoodIngredient foodIngredients)
+        {
+            _context.FoodIngredients.Add(foodIngredients);
+            await _context.SaveChangesAsync();
+        }
+
+       
+
+        public async Task<Ingredient> GetByName(string name)
+        {
+           return await _context.Ingredients.FirstOrDefaultAsync(x => x.Name == name);
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Food.core.Dtos;
 using Food.core.Services.Interfaces;
+using Food.DataAccess.Entities;
 using Food.DataAccess.Repositories.Interfaces;
 using Microsoft.AspNetCore.Http;
 
@@ -9,12 +10,14 @@ namespace Food.core.Services.Implementation
     public class FoodService : IFoodService
     {
         private readonly IFoodRepository _foodRepository;
+        private readonly IIngredientRepository _ingredientRepository;
         private readonly IMapper _mapper;
 
-        public FoodService(IFoodRepository foodRepository, IMapper mapper)
+        public FoodService(IFoodRepository foodRepository, IMapper mapper, IIngredientRepository ingredientRepository)
         {
             _foodRepository = foodRepository;
             _mapper = mapper;
+            _ingredientRepository = ingredientRepository;
         }
 
 
@@ -55,44 +58,61 @@ namespace Food.core.Services.Implementation
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));
 
-
+            // Save food image if provided
             if (dto.Document != null)
-            {
                 dto.ImagePath = await SaveFileAsync(dto.Document, "foods");
 
-            }
+            // Map to entity
+            var newFood = _mapper.Map<Food.DataAccess.Entities.Food>(dto);
 
-
-            if (dto.Ingredients != null)
-            {
-                foreach (var ing in dto.Ingredients)
-                {
-                    if (ing.Document != null)
-                    {
-                        ing.ImagePath = await SaveFileAsync(ing.Document, "ingredients");
-                    }
-                }
-            }
-
-            var food = _mapper.Map<DataAccess.Entities.Food>(dto);
-
-
-            var existsFood = await _foodRepository.ExistsByNameAsync(food.Name);
-            if (existsFood != null)
+            // Check if food already exists
+            if (await _foodRepository.ExistsByNameAsync(newFood.Name) != null)
                 throw new InvalidOperationException("Food already exists");
 
+            await using var transaction = _foodRepository.StartTransaction();
 
-            await _foodRepository.AddAsync(food);
-            await _foodRepository.SaveChangesAsync();
+            try
+            {
+                // Save food
+                await _foodRepository.AddAsync(newFood);
+                await _foodRepository.SaveChangesAsync();
 
+                // Handle ingredients
+                if (dto.Ingredients != null)
+                {
+                    foreach (var ing in dto.Ingredients)
+                    {
+                        // Save ingredient image if provided
+                        if (ing.Document != null)
+                            ing.ImagePath = await SaveFileAsync(ing.Document, "ingredients");
+                        var foodIngreadient = new FoodIngredient
+                        {
+                            FoodId = newFood.Id,
+                            IngredientId = ing.IngredientId,
+                            Quantity = ing.Quantity,
+                            Ingredient = await _ingredientRepository.GetByIdAsync(ing.IngredientId)
+                        };
+                        // Create relation
+                        await _ingredientRepository.AddFoodIngredientAsync(foodIngreadient);
+                        newFood.FoodIngredients.Add(foodIngreadient);
+                    }
+                }
 
-            var savedFood = await _foodRepository.GetByIdAsync(food.Id);
-            CalculateNutrition(savedFood);
+                // Recalculate nutrition
+                CalculateNutrition(newFood);
 
-            await _foodRepository.SaveChangesAsync();
+                await _foodRepository.SaveChangesAsync();
+                transaction.Commit();
 
-            return _mapper.Map<FoodDto>(savedFood);
+                return _mapper.Map<FoodDto>(newFood);
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
+
 
 
         public async Task<FoodDto> UpdateFood(Guid id, CreateFoodDto dto)

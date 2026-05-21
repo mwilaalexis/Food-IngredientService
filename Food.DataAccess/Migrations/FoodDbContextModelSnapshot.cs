@@ -77,9 +77,6 @@ namespace Food.DataAccess.Migrations
                     b.Property<Guid>("IngredientId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("Id")
-                        .HasColumnType("uniqueidentifier");
-
                     b.Property<double>("Quantity")
                         .HasColumnType("float");
 

@@ -1,6 +1,7 @@
 ﻿using Food.DataAccess.Data;
 using Food.DataAccess.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Food_IngredientService.Repositories.Implementations
 {
@@ -11,6 +12,11 @@ namespace Food_IngredientService.Repositories.Implementations
         public FoodRepository(FoodDbContext context)
         {
             _context = context;
+        }
+
+        public IDbContextTransaction StartTransaction()
+        {
+            return _context.Database.BeginTransaction();
         }
 
         public async Task<IEnumerable<Food.DataAccess.Entities.Food>> GetAllAsync()
@@ -101,5 +107,7 @@ namespace Food_IngredientService.Repositories.Implementations
             return await _context.Foods.Include(x => x.FoodIngredients).ThenInclude(fi => fi.Ingredient).AsNoTracking().FirstOrDefaultAsync(x => x.Name.ToLower() == name.ToLower());
 
         }
+
+      
     }
 }

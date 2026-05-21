@@ -2,7 +2,6 @@
 {
     public class FoodIngredient
     {
-        public Guid Id { get; set; }
         public Guid FoodId { get; set; }
         public Food Food { get; set; }
         public Guid IngredientId { get; set; }

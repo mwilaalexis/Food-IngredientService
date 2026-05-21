@@ -30,31 +30,25 @@ namespace Food_IngredientService.Mapping
                         })
                     ));
 
-            // FoodDto → Food (on ignore FoodIngredients)
+            // FoodDto → Food
             CreateMap<FoodDto, Food.DataAccess.Entities.Food>()
                 .ForMember(dest => dest.FoodIngredients, opt => opt.Ignore());
 
             // CreateFoodDto → Food
             CreateMap<CreateFoodDto, Food.DataAccess.Entities.Food>()
-                .ForMember(dest => dest.FoodIngredients, opt => opt.Ignore());
+                .ForMember(dest => dest.FoodIngredients, opt => opt.Ignore())
+                .ForMember(dest => dest.ImagePath, opt => opt.Ignore());
 
-            // CreateIngredientDto → FoodIngredient
-            CreateMap<CreateIngredientDto, FoodIngredient>()
-                .ForMember(dest => dest.Quantity, opt => opt.MapFrom(src => src.Quantity))
-                .ForMember(dest => dest.Ingredient, opt => opt.MapFrom(src => new Ingredient
-                {
-                    Name = src.Name,
-                    Unit = src.Unit,
-                    ImagePath = src.ImagePath
-                }));
 
-            // Food → FoodItemSummaryDto
+            // Food → FoodItemSummaryDto (summary only — no ingredient entities)
             CreateMap<Food.DataAccess.Entities.Food, FoodItemSummaryDto>()
                 .ForMember(dest => dest.Tags,
                     opt => opt.MapFrom(src =>
-                        src.Tags != null
-                            ? src.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList()
-                            : new List<string>()))
+                        string.IsNullOrWhiteSpace(src.Tags)
+                            ? new List<string>()
+                            : src.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries)
+                                      .Select(t => t.Trim())
+                                      .ToList()))
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id));
         }
     }
