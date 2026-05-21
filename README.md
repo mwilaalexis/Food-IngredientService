@@ -1,6 +1,6 @@
-# Food and Ingredient Service
+# NutriGuide Food Service
 
-Food and ingredient catalog microservice for the [NutriGuide](https://github.com/mwilaalexis/NutriGuideUI) platform.
+Food and ingredient catalog microservice for the [NutriGuide](https://github.com/mwilaalexis/nutri-guide-web) platform.
 
 ## Responsibilities
 
@@ -32,7 +32,7 @@ Configure the connection string in `appsettings.json` (`FoodAndIngredientDb` on 
 
 | Service | Repository |
 |---------|------------|
-| Gateway | [NutriGuidGateway](https://github.com/mwilaalexis/NutriGuidGateway) |
-| Auth and profiles | [AuthAndUserProfileService](https://github.com/mwilaalexis/AuthAndUserProfileService) |
-| Meal plans | [FoodPlanService](https://github.com/mwilaalexis/FoodPlanService) |
-| Frontend | [NutriGuideUI](https://github.com/mwilaalexis/NutriGuideUI) |
+| Gateway | [nutri-guide-gateway](https://github.com/mwilaalexis/nutri-guide-gateway) |
+| User service | [nutri-guide-user-service](https://github.com/mwilaalexis/nutri-guide-user-service) |
+| Meal plans | [nutri-guide-plan-service](https://github.com/mwilaalexis/nutri-guide-plan-service) |
+| Frontend | [nutri-guide-web](https://github.com/mwilaalexis/nutri-guide-web) |
