@@ -1,185 +1,38 @@
+# Food and Ingredient Service
 
-# 🍽️ Food & Ingredient Service
+Food and ingredient catalog microservice for the [NutriGuide](https://github.com/mwilaalexis/NutriGuideUI) platform.
 
-A **.NET 8 Web API** built with a **3-layer architecture**, providing full **CRUD operations** for foods, ingredients, and their relationships.
+## Responsibilities
 
-This service is designed for **meal planning, nutrition tracking, and recipe management systems**.
+- Manage foods and ingredients
+- Expose REST APIs consumed by the meal plan service and the frontend (via gateway)
+- Persist catalog data in SQL Server
 
----
+## Tech stack
 
-## 🚀 Overview
+- .NET 8
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+- AutoMapper
 
-This API allows you to:
+## Architecture
 
-* Manage foods
-* Manage ingredients
-* Manage food–ingredient relationships
-* Perform full **Create, Read, Update, Delete (CRUD)** operations on all entities
+Layered design with controllers, application services, repositories, and EF Core data access. DI registration is grouped in `ApplicationsServices()` extension methods.
 
-It serves as a core backend component for any **nutrition or fitness application**.
-
----
-
-## 🏗️ Architecture (3-Layer)
-
-```text
-├── Presentation Layer   # Controllers (API endpoints)
-├── Business Layer       # Services, interfaces, business logic
-├── Data Access Layer    # EF Core, repositories, database
-```
-
-### 🔹 Responsibilities
-
-* **Presentation Layer**
-
-  * Handles HTTP requests & responses
-* **Business Layer**
-
-  * Contains application logic
-* **Data Access Layer**
-
-  * Interacts with the database
-
----
-
-## ⚙️ Technologies
-
-* **.NET 8**
-* **ASP.NET Core Web API**
-* **Entity Framework Core**
-* **AutoMapper**
-* **SQL Server (configurable)**
-
----
-
-## 🔑 Features
-
-### 🥗 Food (CRUD)
-
-* Create food
-* Get all foods
-* Get food by ID
-* Update food
-* Delete food
-
----
-
-### 🧂 Ingredient (CRUD)
-
-* Create ingredient
-* Get all ingredients
-* Get ingredient by ID
-* Update ingredient
-* Delete ingredient
-
----
-
-## 📦 Installation
+## Run locally
 
 ```bash
-git clone https://github.com/mwilaalexis/Food-IngredientService.git
-cd Food-IngredientService
-dotnet restore
+dotnet run --project Food&IngredientService
 ```
 
-Update `appsettings.json`:
+Configure the connection string in `appsettings.json` (`FoodAndIngredientDb` on localhost by default). Default HTTP port: `5093`.
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "your_connection_string"
-  }
-}
-```
+## Related repositories
 
----
-
-## ▶️ Run the Project
-
-```bash
-dotnet run
-```
-
-Swagger:
-
-```
-https://localhost:{port}/swagger
-```
-
----
-
-## 📡 API Endpoints (Example)
-
-### 🥗 Foods
-
-| Method | Endpoint        | Description    |
-| ------ | --------------- | -------------- |
-| GET    | /api/foods      | Get all foods  |
-| GET    | /api/foods/{id} | Get food by ID |
-| POST   | /api/foods      | Create food    |
-| PUT    | /api/foods/{id} | Update food    |
-| DELETE | /api/foods/{id} | Delete food    |
-
----
-
-### 🧂 Ingredients
-
-| Method | Endpoint              | Description          |
-| ------ | --------------------- | -------------------- |
-| GET    | /api/ingredients      | Get all ingredients  |
-| GET    | /api/ingredients/{id} | Get ingredient by ID |
-| POST   | /api/ingredients      | Create ingredient    |
-| PUT    | /api/ingredients/{id} | Update ingredient    |
-| DELETE | /api/ingredients/{id} | Delete ingredient    |
-
----
-
-## 🧠 Example
-
-**Chicken Rice Bowl**
-
-* Chicken Breast → 180g
-* Rice → 200g
-* Vegetables → 100g
-
-➡️ Stored using the Food–Ingredient relationship with quantities.
-
----
-
-## 🧪 Testing
-
-* Swagger UI
-* Postman
-* REST Client
-
----
-
-## 📈 Future Improvements
-
-* Nutritional values (calories, protein, etc.)
-* Filtering (diet type, calories)
-* Image upload for foods
-* Pagination & search
-* Integration with Meal Planning Service
-
----
-
-## 🤝 Contributing
-
-1. Fork
-2. Create branch
-3. Commit
-4. Pull Request
-
----
-
-## 📄 License
-
-MIT License
-
----
-
-## 👤 Author
-
-**Alexis Mwila**
-[https://github.com/mwilaalexis](https://github.com/mwilaalexis)
+| Service | Repository |
+|---------|------------|
+| Gateway | [NutriGuidGateway](https://github.com/mwilaalexis/NutriGuidGateway) |
+| Auth and profiles | [AuthAndUserProfileService](https://github.com/mwilaalexis/AuthAndUserProfileService) |
+| Meal plans | [FoodPlanService](https://github.com/mwilaalexis/FoodPlanService) |
+| Frontend | [NutriGuideUI](https://github.com/mwilaalexis/NutriGuideUI) |
